@@ -1,0 +1,26 @@
+<footer class="footer">
+  <span
+    class="todo-count"
+    aria-live="polite"
+    [attr.aria-label]="(activeTodoCount$ | async) + ' items remaining'"
+  >
+    <strong>{{ activeTodoCount$ | async }}</strong>
+    {{ (activeTodoCount$ | async) === 1 ? 'item' : 'items' }} left
+  </span>
+
+  <ul class="filters">
+    <li>
+      <a routerLink="/all" [class.selected]="currentFilter === 'all'">All</a>
+    </li>
+    <li>
+      <a routerLink="/active" [class.selected]="currentFilter === 'active'">Active</a>
+    </li>
+    <li>
+      <a routerLink="/completed" [class.selected]="currentFilter === 'completed'">Completed</a>
+    </li>
+  </ul>
+
+  @if ((completedTodoCount$ | async)! > 0) {
+    <button class="clear-completed" (click)="clearCompleted()">Clear completed</button>
+  }
+</footer>

@@ -1,0 +1,5 @@
+<ul class="todo-list">
+  @for (todo of filteredTodos$ | async; track todo.id) {
+    <app-todo-item [todo]="todo" />
+  }
+</ul>

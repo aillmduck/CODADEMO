@@ -1,0 +1,28 @@
+<div class="view">
+  <input
+    class="toggle"
+    type="checkbox"
+    [checked]="todo.completed"
+    (change)="toggleTodo()"
+    [attr.aria-label]="'Toggle: ' + todo.title"
+  />
+  <label (dblclick)="startEdit()">{{ todo.title }}</label>
+  <button
+    class="destroy"
+    (click)="deleteTodo()"
+    [attr.aria-label]="'Delete: ' + todo.title"
+  ></button>
+</div>
+
+@if (isEditing) {
+  <input
+    #editInput
+    class="edit"
+    [value]="editText"
+    (input)="editText = $any($event.target).value"
+    (blur)="saveEdit()"
+    (keyup.enter)="saveEdit()"
+    (keyup.escape)="cancelEdit()"
+    aria-label="Edit todo"
+  />
+}

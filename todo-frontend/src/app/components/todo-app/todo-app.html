@@ -1,0 +1,23 @@
+<section class="todoapp">
+  <app-todo-header />
+
+  @if (hasTodos$ | async) {
+    <section class="main">
+      <input
+        id="toggle-all"
+        class="toggle-all"
+        type="checkbox"
+        [checked]="allCompleted$ | async"
+        (change)="toggleAll($event)"
+      />
+      <label for="toggle-all">Mark all as complete</label>
+      <app-todo-list />
+    </section>
+    <app-todo-footer />
+  }
+</section>
+
+<footer class="info">
+  <p>Double-click to edit a todo</p>
+  <p>Created with Angular + Spring Boot</p>
+</footer>
