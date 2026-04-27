@@ -1,0 +1,2 @@
+In meiner Angular-Todo-App sortiere ich Todos alphabetisch (A→Z) mit dieser Methode in todo.service.
+Ändere die Sortierreihenfolge auf umgekehrt alphabetisch (Z→A) und benenne die Methode passend um.   
